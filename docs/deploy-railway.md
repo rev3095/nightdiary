@@ -28,7 +28,7 @@ railway variables --service web --set 'DATABASE_URL=${{MySQL.MYSQL_URL}}'
 railway up --service web         # 이 폴더를 올려 Dockerfile로 빌드·배포
 railway domain --service web     # xxx.up.railway.app 주소 발급
 ```
-주소가 생기면 `client/index.html`의 `og:image`, `twitter:image`를 새 주소의 `/favicon.svg`로 바꿉니다. 지금은 Manus CDN을 가리킵니다.
+현재 주소: https://web-production-feb03.up.railway.app (`client/index.html`의 `og:image`, `twitter:image`도 이 주소를 씀. 주소를 바꾸면 함께 바꿀 것)
 
 ## 이후 수정 반영
 ```bash
