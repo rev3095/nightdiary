@@ -32,6 +32,42 @@ export const keySchema = z
   .string()
   .regex(/^[a-f0-9]{64}$/, "개인 열쇠를 확인할 수 없습니다.");
 export type DiaryInput = z.infer<typeof diaryInputSchema>;
+
+export const MAX_IMPORT_DIARIES = 500;
+export const diaryImportSchema = z.object({
+  entries: z.array(diaryInputSchema).min(1).max(MAX_IMPORT_DIARIES),
+});
+
+// Reads a file made by "나의 기록 내려받기" ({ diaries: [...] }) or a bare array.
+// Ids and timestamps are dropped; entries that fail validation are counted, not kept.
+export function parseDiaryExport(raw: unknown): {
+  entries: DiaryInput[];
+  invalid: number;
+} {
+  const list = Array.isArray(raw)
+    ? raw
+    : typeof raw === "object" &&
+        raw !== null &&
+        Array.isArray((raw as { diaries?: unknown }).diaries)
+      ? (raw as { diaries: unknown[] }).diaries
+      : null;
+  if (!list) return { entries: [], invalid: 0 };
+  const entries: DiaryInput[] = [];
+  let invalid = 0;
+  for (const item of list) {
+    const parsed = diaryInputSchema.safeParse(item);
+    if (parsed.success) entries.push(parsed.data);
+    else invalid++;
+  }
+  return { entries, invalid };
+}
+
+// Two diaries with the same title, date, venue and text count as the same memory.
+export function diaryIdentity(
+  entry: Pick<DiaryInput, "title" | "date" | "venue" | "content">
+) {
+  return JSON.stringify([entry.title, entry.date, entry.venue, entry.content]);
+}
 export type DiaryEntry = DiaryInput & {
   id: number;
   createdAt: Date;

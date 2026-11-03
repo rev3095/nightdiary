@@ -1,8 +1,18 @@
 import { createHash } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { diaryInputSchema, keySchema } from "../shared/diary";
-import { createDiary, deleteDiary, listDiaries, updateDiary } from "./diaries";
+import {
+  diaryImportSchema,
+  diaryInputSchema,
+  keySchema,
+} from "../shared/diary";
+import {
+  createDiary,
+  deleteDiary,
+  importDiaries,
+  listDiaries,
+  updateDiary,
+} from "./diaries";
 import { publicProcedure, router } from "./_core/trpc";
 import { getTheme } from "./themes";
 
@@ -35,6 +45,23 @@ export const diaryRouter = router({
     .mutation(async ({ ctx, input }) => {
       await validateTheme(input.themeId);
       return createDiary(ctx.ownerHash, input);
+    }),
+  import: diaryProcedure
+    .input(diaryImportSchema)
+    .mutation(async ({ ctx, input }) => {
+      // Theme ids from another site's catalog may not exist here; keep the
+      // diary and drop the link instead of rejecting the whole file.
+      const themeIds = Array.from(
+        new Set(input.entries.flatMap(entry => entry.themeId ?? []))
+      );
+      const known = new Set<number>();
+      for (const id of themeIds) if (await getTheme(id)) known.add(id);
+      const entries = input.entries.map(entry => ({
+        ...entry,
+        themeId:
+          entry.themeId && known.has(entry.themeId) ? entry.themeId : null,
+      }));
+      return importDiaries(ctx.ownerHash, entries);
     }),
   update: diaryProcedure
     .input(

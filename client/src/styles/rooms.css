@@ -498,7 +498,27 @@
   width: 100%;
   margin-top: 26px;
 }
-.export-button span {
+.import-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 17px;
+  border: 1px solid color-mix(in srgb, var(--accent-d6bb89) 44%, transparent);
+  color: var(--accent-d3b789);
+  font-size: 11px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+.import-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-d6bb89) 10%, transparent);
+}
+.import-button:disabled {
+  opacity: 0.5;
+}
+.export-button span,
+.import-button span {
   font-family: var(--latin);
   letter-spacing: 1px;
   opacity: 0.65;

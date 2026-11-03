@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   ArrowDown,
@@ -15,9 +15,15 @@ import {
   Sparkles,
   Star,
   Trophy,
+  Upload,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { DiaryEntry, DiaryInput } from "@shared/diary";
+import {
+  MAX_IMPORT_DIARIES,
+  parseDiaryExport,
+  type DiaryEntry,
+  type DiaryInput,
+} from "@shared/diary";
 import { trpc } from "@/lib/trpc";
 import { sampleDiaries } from "@/lib/sampleDiaries";
 import { DoorCard, NewDoorCard } from "@/components/DoorCard";
@@ -110,7 +116,13 @@ export default function Home() {
   const create = trpc.diary.create.useMutation();
   const update = trpc.diary.update.useMutation();
   const remove = trpc.diary.delete.useMutation();
-  const busy = create.isPending || update.isPending || remove.isPending;
+  const importer = trpc.diary.import.useMutation();
+  const importInput = useRef<HTMLInputElement>(null);
+  const busy =
+    create.isPending ||
+    update.isPending ||
+    remove.isPending ||
+    importer.isPending;
   const close = () => {
     if (!busy) {
       setModal(null);
@@ -172,6 +184,41 @@ export default function Home() {
       );
     } catch {
       toast.error("변경하지 못했습니다. 다시 시도해 주세요.");
+    }
+  };
+  const importEntries = async (file: File | undefined) => {
+    if (!file) return;
+    let parsed: ReturnType<typeof parseDiaryExport>;
+    try {
+      parsed = parseDiaryExport(JSON.parse(await file.text()));
+    } catch {
+      toast.error(
+        "기록 파일을 읽지 못했습니다. 내려받은 JSON 파일을 선택해 주세요."
+      );
+      return;
+    }
+    if (!parsed.entries.length) {
+      toast.error("이 파일에서 가져올 수 있는 일기를 찾지 못했습니다.");
+      return;
+    }
+    if (parsed.entries.length > MAX_IMPORT_DIARIES) {
+      toast.error(
+        `한 번에 ${MAX_IMPORT_DIARIES}개까지 가져올 수 있습니다. 파일을 나눠 주세요.`
+      );
+      return;
+    }
+    try {
+      const result = await importer.mutateAsync({ entries: parsed.entries });
+      await utils.diary.list.invalidate();
+      const notes = [
+        result.skipped && `이미 있는 ${result.skipped}개는 건너뜀`,
+        parsed.invalid && `형식이 맞지 않는 ${parsed.invalid}개 제외`,
+      ].filter(Boolean);
+      toast.success(
+        `${result.added}개의 기억을 가져왔습니다.${notes.length ? ` (${notes.join(", ")})` : ""}`
+      );
+    } catch {
+      toast.error("기록을 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.");
     }
   };
   const exportEntries = () => {
@@ -556,6 +603,28 @@ export default function Home() {
             >
               <Download size={17} /> 나의 기록 내려받기 <span>JSON</span>
             </button>
+            <button
+              className="import-button"
+              disabled={busy || query.isLoading || query.isError}
+              onClick={() => importInput.current?.click()}
+            >
+              {importer.isPending ? (
+                <Loader2 size={17} className="spin" />
+              ) : (
+                <Upload size={17} />
+              )}
+              기록 가져오기 <span>JSON</span>
+            </button>
+            <input
+              ref={importInput}
+              type="file"
+              accept="application/json,.json"
+              hidden
+              onChange={event => {
+                void importEntries(event.target.files?.[0]);
+                event.target.value = "";
+              }}
+            />
             <p className="privacy-note">{site.about.exportNote}</p>
           </div>
         </RoomModal>
