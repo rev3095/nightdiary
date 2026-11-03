@@ -1,0 +1,102 @@
+{
+  "brand": {
+    "name": "문틈",
+    "tagline": "MOONTUM HOTEL"
+  },
+  "nav": {
+    "corridor": "기억의 복도",
+    "themes": "테마 찾기",
+    "about": "호텔 안내",
+    "write": "새로운 기억"
+  },
+  "hero": {
+    "eyebrow": "A HOTEL FOR YOUR ESCAPE STORIES",
+    "title": "당신이 열었던 문,",
+    "emphasis": "그 너머의 이야기.",
+    "body": "꿈같았던 한 시간, 오래 간직하고 싶은 순간들.\n방탈출의 기억이 머무는 작은 호텔, 문틈입니다.",
+    "button": "나의 기억 체크인하기",
+    "noteTitle": "THE NIGHT IS YOURS",
+    "noteBody": "이곳의 밤은, 언제나 당신의 것.",
+    "scrollCue": "아래로, 기억의 복도",
+    "lobbyNumber": "01",
+    "lobbyLabel": "/ THE LOBBY"
+  },
+  "stats": {
+    "eyebrow": "YOUR STAY, SO FAR",
+    "intro": "차곡차곡 쌓이는 나의 이야기",
+    "roomsLabel": "머문 객실",
+    "roomsUnit": "개의 기억",
+    "escapedLabel": "열어낸 마지막 문",
+    "escapedUnit": "번의 탈출",
+    "ratingLabel": "기억의 온도",
+    "ratingUnit": "평균 별점"
+  },
+  "invitation": {
+    "eyebrow": "FIND THE NEXT DOOR",
+    "title": "기억의 시작, 테마를 찾아보세요.",
+    "body": "매장과 테마명을 검색하고, 선택한 방탈출로 일지를 준비하세요.",
+    "button": "방탈출 테마 찾기"
+  },
+  "corridor": {
+    "eyebrow": "THE CORRIDOR OF MEMORIES",
+    "title": "기억의 복도",
+    "subtitle": "문을 두드리면, 그날로 돌아갑니다.",
+    "privateLabel": "PRIVATE COLLECTION",
+    "sampleNotice": "처음 오셨군요. 예시 객실을 둘러보거나, 나만의 첫 기억을 체크인해 보세요.",
+    "bottomNote": "하나의 문, 하나의 소중한 기억."
+  },
+  "quote": {
+    "symbol": "✦",
+    "text": "어떤 문은 탈출하기 위해 열고,\n어떤 문은 기억하기 위해 열어요.",
+    "caption": "EVERY ESCAPE LEAVES A STORY."
+  },
+  "footer": {
+    "tagline": "밤이 깊어도, 기억의 문은 열려 있습니다.",
+    "copyright": "MOONTUM"
+  },
+  "about": {
+    "eyebrow": "A PLACE FOR YOUR MEMORIES",
+    "title": "기억은, 여기 머물러요.",
+    "intro": "문틈은 방탈출의 마지막 문이 열린 뒤에도\n그날의 이야기를 간직할 수 있는 작은 호텔입니다.",
+    "sections": [
+      {
+        "title": "01 · 기억을 체크인하세요",
+        "body": "제목, 날짜, 장소, 별점과 감상을 남기면 나만의 객실 문이 만들어집니다. 문을 열어 일기를 읽고 언제든 수정할 수 있어요.",
+        "note": ""
+      },
+      {
+        "title": "02 · 나만의 개인 열쇠",
+        "body": "일기는 서버 데이터베이스에 보관되며, 이 브라우저에 저장된 무작위 개인 열쇠로 구분됩니다. 다른 방문자는 나의 일기를 볼 수 없어요.",
+        "note": "브라우저 데이터 삭제, 시크릿 모드 종료, 다른 기기·주소로 이동하면 개인 열쇠에 접근할 수 없습니다. 로그인 및 기기간 자동 동기화는 지원하지 않습니다. 중요한 기록은 아래에서 내려받아 보관해 주세요."
+      },
+      {
+        "title": "03 · 예시 객실은 가상의 이야기",
+        "body": "기록이 없을 때 보이는 객실들은 디자인을 둘러보기 위한 가상의 일기입니다. 첫 기록을 저장하면 나의 일기만 표시됩니다.",
+        "note": ""
+      }
+    ],
+    "exportNote": "내려받기는 기록 보관용입니다. 파일 가져오기 기능은 포함되지 않습니다."
+  },
+  "layout": {
+    "order": [
+      "hero",
+      "stats",
+      "invitation",
+      "corridor",
+      "quote"
+    ],
+    "hidden": []
+  },
+  "design": {
+    "background": "#111b1a",
+    "foreground": "#e8e5da",
+    "card": "#182421",
+    "gold": "#c1a475",
+    "muted": "#919b94",
+    "serifFont": "Noto Serif KR",
+    "sansFont": "Noto Sans KR",
+    "latinFont": "Cormorant Garamond",
+    "heroImage": "/images/hero.webp",
+    "heroScale": 1
+  }
+}

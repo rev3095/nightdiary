@@ -1,0 +1,110 @@
+.catalog-invitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 42px;
+  padding: 26px 30px;
+  border: 1px solid color-mix(in srgb, var(--gold) 19%, transparent);
+  background: linear-gradient(100deg, #20352d77, #141e1a);
+}
+.catalog-invitation h2 {
+  font: 400 21px var(--serif);
+  color: #dfd7bc;
+  margin: 10px 0;
+}
+.catalog-invitation p {
+  color: #9cae9e;
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+.catalog-invitation .button-gold {
+  white-space: nowrap;
+}
+.diary-theme-picker {
+  border: 1px solid color-mix(in srgb, var(--accent-baa67b) 21%, transparent);
+  padding: 16px;
+  margin: 0 0 25px;
+  background: #0d19164d;
+}
+.diary-theme-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.diary-theme-picker-head strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-d7c294);
+}
+.diary-theme-picker-head .button-quiet {
+  font-size: 11px;
+}
+.diary-picked-theme {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0 2px;
+  color: #b8cfb5;
+}
+.diary-picked-theme div {
+  flex: 1;
+  min-width: 0;
+}
+.diary-picked-theme strong {
+  font-size: 13px;
+  color: #e2dec9;
+  font-weight: 500;
+}
+.diary-picked-theme p {
+  font-size: 11px;
+  margin: 5px 0 0;
+  color: #9aad9a;
+  overflow-wrap: anywhere;
+}
+.diary-manual-entry {
+  margin-top: 12px;
+}
+@media (max-width: 850px) {
+  .hotel-header .main-nav {
+    gap: 20px;
+    margin-right: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .catalog-invitation {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px 20px;
+    gap: 16px;
+  }
+  .catalog-invitation h2 {
+    font-size: 18px;
+  }
+  .diary-theme-picker {
+    padding: 12px;
+  }
+  .hotel-header .main-nav {
+    gap: 14px;
+  }
+  .hotel-header .main-nav button {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .diary-theme-picker .theme-search-panel--compact {
+    padding: 14px 10px;
+  }
+  .theme-search-panel--compact .theme-search-panel__controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .theme-search-panel--compact .theme-search-panel__query {
+    grid-column: 1 / -1;
+  }
+}

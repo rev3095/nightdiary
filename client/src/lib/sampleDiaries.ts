@@ -1,0 +1,58 @@
+import type { DiaryEntry } from "@shared/diary";
+
+export const sampleDiaries: DiaryEntry[] = [
+  {
+    id: -101,
+    title: "달빛 아래, 마지막 레시피",
+    date: "2026-10-12",
+    venue: "마법사의 베이커리 · 가상의 테마",
+    rating: 5,
+    content:
+      "문을 여는 순간, 따뜻한 빵 냄새와 함께 다른 세계에 들어온 기분이었다.\n\n빛바랜 레시피와 오래된 시계 사이에서 작은 단서들을 발견했다. 처음에는 아무것도 연결되지 않았는데, 서로의 생각을 나누자 이야기가 조금씩 모습을 드러냈다.\n\n마지막 문이 열리던 순간은 아직도 선명하다. 끝나고도 한참을 그 방의 분위기에 대해 이야기했다. 이런 밤을 오래 기억하고 싶다.",
+    result: "escaped",
+    genre: "fantasy",
+    people: 3,
+    minutes: 60,
+    favorite: false,
+    color: "teal",
+    createdAt: new Date("2026-10-12"),
+    updatedAt: new Date("2026-10-12"),
+    sample: true,
+  },
+  {
+    id: -102,
+    title: "시간을 잃어버린 서재",
+    date: "2026-10-05",
+    venue: "비밀의 서가 · 가상의 테마",
+    rating: 4,
+    content:
+      "어딘가에서 시계 초침이 들리는데, 서재의 시계들은 모두 멈춰 있었다.\n\n낡은 책장을 하나씩 살피며 주인의 흔적을 따라갔다. 퍼즐보다 이야기에 더 마음이 갔다. 우리가 발견한 건 비밀이라기보다 누군가의 오래된 그리움 같았다.\n\n시간은 조금 모자랐지만, 실패도 하나의 멋진 결말이라고 생각하기로 했다. 다음에는 꼭 마지막 장을 읽으러 가야지.",
+    result: "failed",
+    genre: "mystery",
+    people: 2,
+    minutes: 60,
+    favorite: false,
+    color: "walnut",
+    createdAt: new Date("2026-10-05"),
+    updatedAt: new Date("2026-10-05"),
+    sample: true,
+  },
+  {
+    id: -103,
+    title: "자정의 기차는 어디로",
+    date: "2026-09-27",
+    venue: "미드나잇 익스프레스 · 가상의 테마",
+    rating: 5,
+    content:
+      "목적지가 적혀 있지 않은 표 한 장. 창밖은 밤이었고, 기차 안에는 우리밖에 없었다.\n\n조명이 바뀔 때마다 객실의 분위기가 완전히 달라졌다. 서로 다른 단서를 동시에 해결해야 하는 장면에서 팀워크가 빛났다. 작은 성공 하나에도 다 같이 웃고 박수를 쳤다.\n\n탈출하고 나니 현실이 조금 낯설었다. 한 시간 동안 정말 멀리 여행을 다녀온 것 같다.",
+    result: "escaped",
+    genre: "adventure",
+    people: 4,
+    minutes: 75,
+    favorite: false,
+    color: "indigo",
+    createdAt: new Date("2026-09-27"),
+    updatedAt: new Date("2026-09-27"),
+    sample: true,
+  },
+];
